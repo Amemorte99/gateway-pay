@@ -72,7 +72,7 @@ export default function TransactionsPage() {
           <select
             value={provider}
             onChange={(e) => setProvider(e.target.value)}
-            className="rounded border border-border bg-surface px-3 py-2 text-sm text-foreground"
+            className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
           >
             <option value="">Tous les opérateurs</option>
             {PROVIDER_OPTIONS.map((p) => (
@@ -84,7 +84,7 @@ export default function TransactionsPage() {
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="rounded border border-border bg-surface px-3 py-2 text-sm text-foreground"
+            className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
           >
             <option value="">Tous les statuts</option>
             {STATUS_OPTIONS.map((s) => (
@@ -97,57 +97,62 @@ export default function TransactionsPage() {
       </div>
 
       {error && (
-        <div className="mt-6 border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+        <div className="mt-6 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}
 
-      <div className="mt-8 overflow-x-auto">
-        <table className="w-full min-w-[720px] text-left text-sm">
-          <thead>
-            <tr className="border-b border-border text-xs font-medium text-muted">
-              <th className="py-3 pr-5">Référence</th>
-              <th className="py-3 pr-5">Opérateur</th>
-              <th className="py-3 pr-5">Type</th>
-              <th className="py-3 pr-5">Montant</th>
-              <th className="py-3 pr-5">Compte</th>
-              <th className="py-3 pr-5">Statut</th>
-              <th className="py-3">Créée le</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading && (
-              <tr>
-                <td colSpan={7} className="py-8 text-center text-muted">
-                  Chargement…
-                </td>
+      <div className="mt-8 overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-border bg-surface-raised text-xs font-medium text-muted">
+                <th className="py-3 pr-5 pl-5">Référence</th>
+                <th className="py-3 pr-5">Opérateur</th>
+                <th className="py-3 pr-5">Type</th>
+                <th className="py-3 pr-5 text-right">Montant</th>
+                <th className="py-3 pr-5">Compte</th>
+                <th className="py-3 pr-5">Statut</th>
+                <th className="py-3 pr-5">Créée le</th>
               </tr>
-            )}
-            {!loading && transactions && transactions.length === 0 && !error && (
-              <tr>
-                <td colSpan={7} className="py-8 text-center text-muted">
-                  Aucune transaction pour l&apos;instant.
-                </td>
-              </tr>
-            )}
-            {!loading &&
-              transactions?.map((tx) => (
-                <tr key={tx.reference} className="border-b border-border last:border-0">
-                  <td className="py-3 pr-5 font-mono text-xs text-foreground">{tx.reference}</td>
-                  <td className="py-3 pr-5 font-mono text-xs text-foreground">{tx.provider}</td>
-                  <td className="py-3 pr-5 text-muted">{tx.type === "PAYIN" ? "Payin" : "Payout"}</td>
-                  <td className="py-3 pr-5 font-mono text-xs text-foreground">
-                    {formatAmount(tx.amount, tx.currency)}
+            </thead>
+            <tbody>
+              {loading && (
+                <tr>
+                  <td colSpan={7} className="py-10 text-center text-muted">
+                    Chargement…
                   </td>
-                  <td className="py-3 pr-5 font-mono text-xs text-muted">{tx.account ?? "—"}</td>
-                  <td className="py-3 pr-5">
-                    <StatusBadge status={tx.status} />
-                  </td>
-                  <td className="py-3 text-muted">{formatDate(tx.createdAt)}</td>
                 </tr>
-              ))}
-          </tbody>
-        </table>
+              )}
+              {!loading && transactions && transactions.length === 0 && !error && (
+                <tr>
+                  <td colSpan={7} className="py-10 text-center text-muted">
+                    Aucune transaction pour l&apos;instant.
+                  </td>
+                </tr>
+              )}
+              {!loading &&
+                transactions?.map((tx) => (
+                  <tr
+                    key={tx.reference}
+                    className="border-b border-border transition-colors duration-150 last:border-0 hover:bg-surface-raised/50"
+                  >
+                    <td className="py-3 pr-5 pl-5 font-mono text-xs text-foreground">{tx.reference}</td>
+                    <td className="py-3 pr-5 font-mono text-xs text-foreground">{tx.provider}</td>
+                    <td className="py-3 pr-5 text-muted">{tx.type === "PAYIN" ? "Payin" : "Payout"}</td>
+                    <td className="py-3 pr-5 text-right font-mono text-xs tabular-nums text-foreground">
+                      {formatAmount(tx.amount, tx.currency)}
+                    </td>
+                    <td className="py-3 pr-5 font-mono text-xs text-muted">{tx.account ?? "—"}</td>
+                    <td className="py-3 pr-5">
+                      <StatusBadge status={tx.status} />
+                    </td>
+                    <td className="py-3 pr-5 text-muted">{formatDate(tx.createdAt)}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

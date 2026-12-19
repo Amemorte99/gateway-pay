@@ -55,7 +55,10 @@ export function PaymentForm() {
         d&apos;un opérateur.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
+      <form
+        onSubmit={handleSubmit}
+        className="mt-8 flex flex-col gap-5 rounded-xl border border-border bg-surface p-6 shadow-sm"
+      >
         <div>
           <label className="mb-2 block text-sm font-medium text-foreground">Sens</label>
           <div className="flex gap-2">
@@ -64,9 +67,9 @@ export function PaymentForm() {
                 key={t}
                 type="button"
                 onClick={() => setType(t)}
-                className={`rounded px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-lg px-4 py-2 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] ${
                   type === t
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-primary text-primary-foreground shadow-sm"
                     : "border border-border text-muted hover:bg-surface-raised"
                 }`}
               >
@@ -81,7 +84,7 @@ export function PaymentForm() {
           <select
             disabled
             value="AIRTEL_MONEY"
-            className="w-full rounded border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-70"
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-70"
           >
             <option value="AIRTEL_MONEY">Airtel Money</option>
           </select>
@@ -99,12 +102,12 @@ export function PaymentForm() {
               value={reference}
               onChange={(e) => setReference(e.target.value)}
               required
-              className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
             />
             <button
               type="button"
               onClick={() => setReference(generateReference())}
-              className="shrink-0 rounded border border-border px-3 py-2 text-sm text-muted hover:bg-surface-raised"
+              className="shrink-0 rounded-lg border border-border px-3 py-2 text-sm text-muted transition-colors duration-150 hover:bg-surface-raised active:scale-[0.98]"
             >
               Régénérer
             </button>
@@ -120,7 +123,7 @@ export function PaymentForm() {
             onChange={(e) => setAccount(e.target.value)}
             placeholder="98123456"
             required
-            className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
           />
         </div>
 
@@ -133,7 +136,7 @@ export function PaymentForm() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               required
-              className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
             />
           </div>
           <div>
@@ -142,7 +145,7 @@ export function PaymentForm() {
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
               required
-              className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
             />
           </div>
         </div>
@@ -150,20 +153,20 @@ export function PaymentForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="mt-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-sm transition-[background-color,box-shadow,transform] duration-150 hover:bg-primary-hover hover:shadow-md active:scale-[0.98] disabled:opacity-60"
         >
           {submitting ? "Envoi…" : "Envoyer"}
         </button>
       </form>
 
       {error && (
-        <div className="mt-6 border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+        <div className="mt-6 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}
 
       {result && (
-        <div className="mt-6 border-t border-border pt-5">
+        <div className="mt-6 rounded-xl border border-border bg-surface p-6 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium text-foreground">Résultat</h2>
             <StatusBadge status={result.status} />

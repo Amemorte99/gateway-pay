@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoMark } from "@/components/logo-mark";
 
 const LINKS = [
   { href: "/", label: "Accueil" },
@@ -14,9 +15,9 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="font-mono text-sm text-accent">[GP]</span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+        <Link href="/" className="flex items-center gap-2.5">
+          <LogoMark className="h-8 w-8" />
           <span className="text-base font-medium text-foreground">Gateway-Pay</span>
         </Link>
         <nav className="flex flex-wrap items-center gap-6">
@@ -27,7 +28,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`border-b-2 pb-1 text-sm transition-colors ${
+                className={`border-b-2 pb-1 text-sm transition-colors duration-150 ${
                   active
                     ? "border-accent text-foreground"
                     : "border-transparent text-muted hover:border-border hover:text-foreground"
