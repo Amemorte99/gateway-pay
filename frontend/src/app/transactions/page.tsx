@@ -5,7 +5,15 @@ import { ApiError, listTransactions, type PaymentResponse } from "@/lib/api";
 import { StatusBadge } from "@/components/status-badge";
 
 const STATUS_OPTIONS = ["PENDING", "SUCCESS", "FAILED", "CANCELLED", "TIMEOUT"];
-const PROVIDER_OPTIONS = ["AIRTEL_MONEY"];
+const PROVIDER_OPTIONS = [
+  "AIRTEL_MONEY",
+  "MOOV_MONEY",
+  "ORANGE_MONEY",
+  "WAVE",
+  "CARD",
+  "PAYPAL",
+  "BANK_TRANSFER",
+];
 
 function formatAmount(amount: number | null, currency: string | null) {
   if (amount === null) return "—";
@@ -102,7 +110,7 @@ export default function TransactionsPage() {
         </div>
       )}
 
-      <div className="mt-8 overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>

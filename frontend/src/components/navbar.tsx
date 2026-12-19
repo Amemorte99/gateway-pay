@@ -38,6 +38,16 @@ export function Navbar() {
               </Link>
             );
           })}
+          <Link
+            href="/admin/providers"
+            className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm text-muted transition-colors duration-150 hover:border-primary hover:text-foreground"
+          >
+            <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5">
+              <rect x="4.5" y="8.5" width="11" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M7 8.5V6a3 3 0 0 1 6 0v2.5" stroke="currentColor" strokeWidth="1.4" />
+            </svg>
+            Admin
+          </Link>
         </nav>
       </div>
     </header>

@@ -1,5 +1,11 @@
 package td.gateway.pay.domain;
 
 public enum PaymentProvider {
-    AIRTEL_MONEY
+    AIRTEL_MONEY,
+    MOOV_MONEY,
+    ORANGE_MONEY,
+    WAVE,
+    CARD,
+    PAYPAL,
+    BANK_TRANSFER
 }
