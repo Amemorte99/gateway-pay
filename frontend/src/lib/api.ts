@@ -1,4 +1,13 @@
-export type PaymentProvider = "AIRTEL_MONEY";
+export type PaymentProvider =
+  | "AIRTEL_MONEY"
+  | "MOOV_MONEY"
+  | "ORANGE_MONEY"
+  | "WAVE"
+  | "CARD"
+  | "PAYPAL"
+  | "BANK_TRANSFER";
+
+export type ProviderCategory = "MOBILE_MONEY" | "CARD" | "BANK_TRANSFER" | "WALLET";
 
 export type PaymentType = "PAYIN" | "PAYOUT";
 
@@ -30,6 +39,40 @@ export interface PaymentRequest {
   currency: string;
 }
 
+export interface PaymentMethod {
+  provider: PaymentProvider;
+  category: ProviderCategory;
+  displayName: string;
+}
+
+export interface ProviderCredentialSummary {
+  provider: PaymentProvider;
+  category: ProviderCategory;
+  displayName: string;
+  baseUrl: string | null;
+  clientId: string | null;
+  clientSecretConfigured: boolean;
+  apiKeyConfigured: boolean;
+  webhookSecretConfigured: boolean;
+  enabled: boolean;
+  payinEnabled: boolean;
+  payoutEnabled: boolean;
+  updatedAt: string | null;
+}
+
+export interface ProviderCredentialUpsertRequest {
+  category?: ProviderCategory;
+  displayName?: string;
+  baseUrl?: string;
+  clientId?: string;
+  clientSecret?: string;
+  apiKey?: string;
+  webhookSecret?: string;
+  enabled: boolean;
+  payinEnabled: boolean;
+  payoutEnabled: boolean;
+}
+
 export interface ApiErrorBody {
   code: string;
   message: string;
@@ -57,6 +100,9 @@ async function parseResponse<T>(res: Response): Promise<T> {
       // réponse sans corps JSON exploitable
     }
     throw new ApiError(body?.code ?? "UNKNOWN_ERROR", body?.message ?? `Erreur HTTP ${res.status}`);
+  }
+  if (res.status === 204) {
+    return undefined as T;
   }
   return res.json();
 }
@@ -86,4 +132,61 @@ export async function submitPayment(
     body: JSON.stringify(request),
   });
   return parseResponse<PaymentResponse>(res);
+}
+
+export async function listPaymentMethods(type: PaymentType): Promise<PaymentMethod[]> {
+  const res = await fetch(`${getApiBase()}/api/payments/methods?type=${type}`, {
+    cache: "no-store",
+  });
+  return parseResponse<PaymentMethod[]>(res);
+}
+
+export async function adminLogin(username: string, password: string): Promise<{ token: string; expiresAt: string }> {
+  const res = await fetch(`${getApiBase()}/api/admin/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (res.status === 401) {
+    throw new ApiError("INVALID_CREDENTIALS", "Identifiants administrateur invalides.");
+  }
+  return parseResponse(res);
+}
+
+export async function listProviderCredentials(token: string): Promise<ProviderCredentialSummary[]> {
+  const res = await fetch(`${getApiBase()}/api/admin/providers`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  });
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError("UNAUTHORIZED", "Session administrateur expirée, reconnectez-vous.");
+  }
+  return parseResponse(res);
+}
+
+export async function upsertProviderCredential(
+  token: string,
+  provider: PaymentProvider,
+  request: ProviderCredentialUpsertRequest
+): Promise<ProviderCredentialSummary> {
+  const res = await fetch(`${getApiBase()}/api/admin/providers/${provider}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify(request),
+  });
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError("UNAUTHORIZED", "Session administrateur expirée, reconnectez-vous.");
+  }
+  return parseResponse(res);
+}
+
+export async function deleteProviderCredential(token: string, provider: PaymentProvider): Promise<void> {
+  const res = await fetch(`${getApiBase()}/api/admin/providers/${provider}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError("UNAUTHORIZED", "Session administrateur expirée, reconnectez-vous.");
+  }
+  await parseResponse(res);
 }
