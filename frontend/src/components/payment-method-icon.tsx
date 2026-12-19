@@ -52,10 +52,19 @@ function Glyph({ category }: { category: ProviderCategory }) {
   }
 }
 
-export function PaymentMethodIcon({ category, className }: { category: ProviderCategory; className?: string }) {
+export function PaymentMethodIcon({
+  category,
+  className,
+  tone = "soft",
+}: {
+  category: ProviderCategory;
+  className?: string;
+  tone?: "soft" | "on-dark";
+}) {
+  const toneClass = tone === "on-dark" ? "bg-white/15 text-white" : BACKDROP[category];
   return (
     <span
-      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${BACKDROP[category]} ${className ?? ""}`}
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toneClass} ${className ?? ""}`}
     >
       <Glyph category={category} />
     </span>

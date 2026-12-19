@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ApiError, adminLogin } from "@/lib/api";
 import { setAdminToken } from "@/lib/admin-auth";
 import { LogoMark } from "@/components/logo-mark";
+import { DottedGlobe } from "@/components/dotted-globe";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -34,15 +35,18 @@ export default function AdminLoginPage() {
 
   return (
     <div
-      className="flex min-h-[calc(100vh-8rem)] items-center justify-center px-6 py-16"
-      style={{ background: "radial-gradient(circle at 50% 0%, var(--color-primary-soft) 0%, var(--background) 60%)" }}
+      className="relative flex min-h-[calc(100vh-8rem)] items-center justify-center overflow-hidden px-6 py-16"
+      style={{ background: "var(--gradient-brand)" }}
     >
-      <div className="w-full max-w-sm animate-fade-up rounded-2xl border border-border bg-surface p-8 shadow-elevated">
+      <DottedGlobe className="pointer-events-none absolute -bottom-20 -left-24 h-[28rem] w-[28rem] text-white" />
+      <div className="relative w-full max-w-sm animate-fade-up rounded-2xl border border-white/15 bg-white/10 p-8 shadow-elevated backdrop-blur-xl">
         <div className="flex flex-col items-center gap-3 text-center">
-          <LogoMark className="h-12 w-auto" />
+          <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/90 shadow-card">
+            <LogoMark className="h-10 w-auto" />
+          </span>
           <div>
-            <h1 className="text-lg font-semibold text-foreground">Espace admin</h1>
-            <p className="mt-1 text-sm text-muted">
+            <h1 className="text-lg font-semibold text-white">Espace admin</h1>
+            <p className="mt-1 text-sm text-white/65">
               Gestion des intégrations de paiement ANTAVY
             </p>
           </div>
@@ -50,28 +54,28 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-7 flex flex-col gap-4">
           <div>
-            <label className="mb-2 block text-sm font-medium text-foreground">Identifiant</label>
+            <label className="mb-2 block text-sm font-medium text-white/85">Identifiant</label>
             <input
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
               autoFocus
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
+              className="w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-sm text-white outline-none transition-colors duration-150 placeholder:text-white/40 focus:border-accent"
             />
           </div>
           <div>
-            <label className="mb-2 block text-sm font-medium text-foreground">Mot de passe</label>
+            <label className="mb-2 block text-sm font-medium text-white/85">Mot de passe</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-foreground outline-none transition-colors duration-150 focus:border-accent"
+              className="w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-sm text-white outline-none transition-colors duration-150 placeholder:text-white/40 focus:border-accent"
             />
           </div>
 
           {error && (
-            <div className="rounded-lg border border-danger/30 bg-danger-soft px-3 py-2.5 text-sm text-danger">
+            <div className="rounded-lg border border-danger/40 bg-danger/20 px-3 py-2.5 text-sm text-white">
               {error}
             </div>
           )}
@@ -79,7 +83,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-card transition-all duration-150 hover:bg-primary-hover hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
+            className="mt-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white shadow-glow-accent transition-all duration-150 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-60"
           >
             {submitting ? "Connexion…" : "Se connecter"}
           </button>

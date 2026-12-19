@@ -161,7 +161,7 @@ export function PaymentForm() {
                   onClick={() => setSelected(method)}
                   className={`flex flex-col items-start gap-2.5 rounded-xl border p-4 text-left transition-all duration-150 active:scale-[0.98] ${
                     active
-                      ? "border-accent bg-accent-soft/40 shadow-card ring-1 ring-accent"
+                      ? "border-accent bg-accent-soft/40 shadow-glow-accent ring-1 ring-accent"
                       : "border-border bg-surface hover:-translate-y-0.5 hover:shadow-card"
                   }`}
                 >
