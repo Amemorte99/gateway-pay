@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f6f3;
+  --foreground: #0d2853;
+  --color-primary: #0d2853;
+  --color-primary-hover: #081c3c;
+  --color-primary-foreground: #fbfaf7;
+  --color-primary-soft: #e4e9f0;
+  --color-accent: #f8750d;
+  --color-accent-hover: #d9630a;
+  --color-accent-soft: #fde7d4;
+  --color-secondary: #0a78d2;
+  --color-secondary-soft: #e1eefb;
+  --color-muted: #5c6b78;
+  --color-border: #ddd8cc;
+  --color-surface: #ffffff;
+  --color-surface-raised: #efebe2;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e2f0e7;
+  --color-warning: #a66a1a;
+  --color-warning-soft: #f3e7d1;
+  --color-danger: #ae3a2e;
+  --color-danger-soft: #f6e6e3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-soft: var(--color-secondary-soft);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-ledger-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e1620;
+    --foreground: #eceae3;
+    --color-surface: #141d29;
+    --color-surface-raised: #1a2432;
+    --color-border: #2a3444;
+    --color-muted: #8a97a3;
+    --color-primary-soft: #16222f;
+    --color-accent-soft: #2e2415;
+    --color-secondary-soft: #112235;
+    --color-success-soft: #112a1e;
+    --color-warning-soft: #2e2415;
+    --color-danger-soft: #2c1714;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

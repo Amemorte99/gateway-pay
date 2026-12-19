@@ -1,11 +1,11 @@
-package td.gateway.pay.gatewaypay.controller;
+package td.gateway.pay.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import td.gateway.pay.gatewaypay.dto.airtel.AirtelValidateRequest;
-import td.gateway.pay.gatewaypay.dto.airtel.AirtelValidateResponse;
-import td.gateway.pay.gatewaypay.service.airtel.AirtelRemittanceService;
+import td.gateway.pay.dto.airtel.AirtelValidateRequest;
+import td.gateway.pay.dto.airtel.AirtelValidateResponse;
+import td.gateway.pay.service.airtel.AirtelRemittanceService;
 
 @RestController
 @RequestMapping("/api/airtel")

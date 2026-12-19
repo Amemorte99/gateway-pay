@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.dto.airtel;
+package td.gateway.pay.dto.airtel;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

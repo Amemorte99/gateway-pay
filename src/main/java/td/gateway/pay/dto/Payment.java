@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.dto;
+package td.gateway.pay.dto;
 
 public class Payment {
 }
