@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f8fc;
-  --foreground: #0f2036;
-  --color-primary: #1f4e79;
-  --color-primary-foreground: #ffffff;
-  --color-accent: #2e75b6;
-  --color-accent-soft: #e7f0fa;
-  --color-muted: #5b6b82;
-  --color-border: #dde6f0;
+  --background: #f7f6f3;
+  --foreground: #101823;
+  --color-primary: #173a52;
+  --color-primary-foreground: #f7f6f3;
+  --color-accent: #b9842a;
+  --color-accent-soft: #f3e7d1;
+  --color-muted: #5c6b78;
+  --color-border: #ddd8cc;
   --color-surface: #ffffff;
-  --color-success: #1f8a52;
-  --color-success-soft: #e4f4ea;
-  --color-warning: #b9790a;
-  --color-warning-soft: #fbf0dd;
-  --color-danger: #b4293a;
-  --color-danger-soft: #fbe9ea;
+  --color-surface-raised: #efebe2;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e2f0e7;
+  --color-warning: #a66a1a;
+  --color-warning-soft: #f3e7d1;
+  --color-danger: #ae3a2e;
+  --color-danger-soft: #f6e6e3;
 }
 
 @theme inline {
@@ -28,27 +29,29 @@
   --color-muted: var(--color-muted);
   --color-border: var(--color-border);
   --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
   --color-success: var(--color-success);
   --color-success-soft: var(--color-success-soft);
   --color-warning: var(--color-warning);
   --color-warning-soft: var(--color-warning-soft);
   --color-danger: var(--color-danger);
   --color-danger-soft: var(--color-danger-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-ledger-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0f1a;
-    --foreground: #e8eef7;
-    --color-surface: #101728;
-    --color-border: #22304a;
-    --color-muted: #90a1ba;
-    --color-accent-soft: #142540;
-    --color-success-soft: #0f2a1c;
-    --color-warning-soft: #2c2008;
-    --color-danger-soft: #2c1215;
+    --background: #0e1620;
+    --foreground: #eceae3;
+    --color-surface: #141d29;
+    --color-surface-raised: #1a2432;
+    --color-border: #2a3444;
+    --color-muted: #8a97a3;
+    --color-accent-soft: #2e2415;
+    --color-success-soft: #112a1e;
+    --color-warning-soft: #2e2415;
+    --color-danger-soft: #2c1714;
   }
 }
 

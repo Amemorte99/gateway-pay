@@ -72,7 +72,7 @@ export default function TransactionsPage() {
           <select
             value={provider}
             onChange={(e) => setProvider(e.target.value)}
-            className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
+            className="rounded border border-border bg-surface px-3 py-2 text-sm text-foreground"
           >
             <option value="">Tous les opérateurs</option>
             {PROVIDER_OPTIONS.map((p) => (
@@ -84,7 +84,7 @@ export default function TransactionsPage() {
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
+            className="rounded border border-border bg-surface px-3 py-2 text-sm text-foreground"
           >
             <option value="">Tous les statuts</option>
             {STATUS_OPTIONS.map((s) => (
@@ -97,35 +97,35 @@ export default function TransactionsPage() {
       </div>
 
       {error && (
-        <div className="mt-6 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
+        <div className="mt-6 border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}
 
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-surface">
+      <div className="mt-8 overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead>
-            <tr className="border-b border-border text-xs font-semibold uppercase tracking-wide text-muted">
-              <th className="px-5 py-3">Référence</th>
-              <th className="px-5 py-3">Opérateur</th>
-              <th className="px-5 py-3">Type</th>
-              <th className="px-5 py-3">Montant</th>
-              <th className="px-5 py-3">Compte</th>
-              <th className="px-5 py-3">Statut</th>
-              <th className="px-5 py-3">Créée le</th>
+            <tr className="border-b border-border text-xs font-medium text-muted">
+              <th className="py-3 pr-5">Référence</th>
+              <th className="py-3 pr-5">Opérateur</th>
+              <th className="py-3 pr-5">Type</th>
+              <th className="py-3 pr-5">Montant</th>
+              <th className="py-3 pr-5">Compte</th>
+              <th className="py-3 pr-5">Statut</th>
+              <th className="py-3">Créée le</th>
             </tr>
           </thead>
           <tbody>
             {loading && (
               <tr>
-                <td colSpan={7} className="px-5 py-8 text-center text-muted">
+                <td colSpan={7} className="py-8 text-center text-muted">
                   Chargement…
                 </td>
               </tr>
             )}
             {!loading && transactions && transactions.length === 0 && !error && (
               <tr>
-                <td colSpan={7} className="px-5 py-8 text-center text-muted">
+                <td colSpan={7} className="py-8 text-center text-muted">
                   Aucune transaction pour l&apos;instant.
                 </td>
               </tr>
@@ -133,17 +133,17 @@ export default function TransactionsPage() {
             {!loading &&
               transactions?.map((tx) => (
                 <tr key={tx.reference} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 font-mono text-xs text-foreground">{tx.reference}</td>
-                  <td className="px-5 py-3 text-foreground">{tx.provider}</td>
-                  <td className="px-5 py-3 text-muted">{tx.type === "PAYIN" ? "Payin" : "Payout"}</td>
-                  <td className="px-5 py-3 text-foreground">
+                  <td className="py-3 pr-5 font-mono text-xs text-foreground">{tx.reference}</td>
+                  <td className="py-3 pr-5 font-mono text-xs text-foreground">{tx.provider}</td>
+                  <td className="py-3 pr-5 text-muted">{tx.type === "PAYIN" ? "Payin" : "Payout"}</td>
+                  <td className="py-3 pr-5 font-mono text-xs text-foreground">
                     {formatAmount(tx.amount, tx.currency)}
                   </td>
-                  <td className="px-5 py-3 text-muted">{tx.account ?? "—"}</td>
-                  <td className="px-5 py-3">
+                  <td className="py-3 pr-5 font-mono text-xs text-muted">{tx.account ?? "—"}</td>
+                  <td className="py-3 pr-5">
                     <StatusBadge status={tx.status} />
                   </td>
-                  <td className="px-5 py-3 text-muted">{formatDate(tx.createdAt)}</td>
+                  <td className="py-3 text-muted">{formatDate(tx.createdAt)}</td>
                 </tr>
               ))}
           </tbody>

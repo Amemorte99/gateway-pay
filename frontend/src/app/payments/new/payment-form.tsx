@@ -64,10 +64,10 @@ export function PaymentForm() {
                 key={t}
                 type="button"
                 onClick={() => setType(t)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded px-4 py-2 text-sm font-medium transition-colors ${
                   type === t
                     ? "bg-primary text-primary-foreground"
-                    : "border border-border text-muted hover:bg-accent-soft"
+                    : "border border-border text-muted hover:bg-surface-raised"
                 }`}
               >
                 {t === "PAYIN" ? "Payin (collecte)" : "Payout (remise)"}
@@ -81,7 +81,7 @@ export function PaymentForm() {
           <select
             disabled
             value="AIRTEL_MONEY"
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-70"
+            className="w-full rounded border border-border bg-surface px-3 py-2 text-sm text-foreground disabled:opacity-70"
           >
             <option value="AIRTEL_MONEY">Airtel Money</option>
           </select>
@@ -99,12 +99,12 @@ export function PaymentForm() {
               value={reference}
               onChange={(e) => setReference(e.target.value)}
               required
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
+              className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
             />
             <button
               type="button"
               onClick={() => setReference(generateReference())}
-              className="shrink-0 rounded-lg border border-border px-3 py-2 text-sm text-muted hover:bg-accent-soft"
+              className="shrink-0 rounded border border-border px-3 py-2 text-sm text-muted hover:bg-surface-raised"
             >
               Régénérer
             </button>
@@ -120,7 +120,7 @@ export function PaymentForm() {
             onChange={(e) => setAccount(e.target.value)}
             placeholder="98123456"
             required
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
+            className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
           />
         </div>
 
@@ -133,7 +133,7 @@ export function PaymentForm() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               required
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
+              className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
             />
           </div>
           <div>
@@ -142,7 +142,7 @@ export function PaymentForm() {
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
               required
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
+              className="w-full rounded border border-border bg-surface px-3 py-2 font-mono text-sm text-foreground"
             />
           </div>
         </div>
@@ -150,29 +150,29 @@ export function PaymentForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="mt-2 rounded bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {submitting ? "Envoi…" : "Envoyer"}
         </button>
       </form>
 
       {error && (
-        <div className="mt-6 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
+        <div className="mt-6 border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}
 
       {result && (
-        <div className="mt-6 rounded-xl border border-border bg-surface p-5">
+        <div className="mt-6 border-t border-border pt-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-foreground">Résultat</h2>
+            <h2 className="text-sm font-medium text-foreground">Résultat</h2>
             <StatusBadge status={result.status} />
           </div>
           <dl className="mt-3 grid grid-cols-2 gap-y-2 text-sm">
             <dt className="text-muted">Référence</dt>
             <dd className="font-mono text-xs text-foreground">{result.reference}</dd>
             <dt className="text-muted">Référence opérateur</dt>
-            <dd className="text-foreground">{result.providerReference ?? "—"}</dd>
+            <dd className="font-mono text-xs text-foreground">{result.providerReference ?? "—"}</dd>
           </dl>
         </div>
       )}
