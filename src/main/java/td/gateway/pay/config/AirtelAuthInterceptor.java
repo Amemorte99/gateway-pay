@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.config;
+package td.gateway.pay.config;
 
 public class AirtelAuthInterceptor {
 }

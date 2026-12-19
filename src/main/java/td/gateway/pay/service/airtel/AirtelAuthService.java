@@ -1,15 +1,14 @@
-package td.gateway.pay.gatewaypay.service.airtel;
+package td.gateway.pay.service.airtel;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-import td.gateway.pay.gatewaypay.config.AirtelConfig;
-import td.gateway.pay.gatewaypay.dto.airtel.AirtelTokenRequest;
-import td.gateway.pay.gatewaypay.dto.airtel.AirtelTokenResponse;
-import td.gateway.pay.gatewaypay.exception.AirtelApiException;
-
+import td.gateway.pay.config.AirtelConfig;
+import td.gateway.pay.dto.airtel.AirtelTokenRequest;
+import td.gateway.pay.dto.airtel.AirtelTokenResponse;
+import td.gateway.pay.exception.AirtelApiException;
 
 @Slf4j
 @Service
@@ -23,7 +22,6 @@ public class AirtelAuthService {
     private long expiresAt = 0;
 
     public synchronized String getAccessToken() {
-        // Marge de sécurité de 30s
         if (cachedToken != null && System.currentTimeMillis() < expiresAt - 30_000) {
             return cachedToken;
         }
@@ -53,11 +51,11 @@ public class AirtelAuthService {
             expiresAt = System.currentTimeMillis()
                     + Long.parseLong(token.getExpiresIn()) * 1000L;
 
-            log.info("✅ Token Airtel obtenu, expire dans {}s", token.getExpiresIn());
+            log.info("Token Airtel obtenu, expire dans {}s", token.getExpiresIn());
             return cachedToken;
 
         } catch (Exception e) {
-            log.error("❌ Échec obtention token Airtel", e);
+            log.error("Échec obtention token Airtel", e);
             throw new AirtelApiException("Impossible d'obtenir le token Airtel: " + e.getMessage(), e);
         }
     }

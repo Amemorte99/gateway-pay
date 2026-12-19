@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay;
+package td.gateway.pay;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
