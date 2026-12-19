@@ -17,7 +17,7 @@ export function Navbar() {
     <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
         <Link href="/" className="flex items-center gap-2.5">
-          <LogoMark className="h-8 w-8" />
+          <LogoMark className="h-9 w-auto" />
           <span className="text-base font-medium text-foreground">Gateway-Pay</span>
         </Link>
         <nav className="flex flex-wrap items-center gap-6">

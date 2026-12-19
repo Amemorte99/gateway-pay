@@ -2,14 +2,16 @@
 
 :root {
   --background: #f7f6f3;
-  --foreground: #101823;
-  --color-primary: #123655;
-  --color-primary-hover: #0d2940;
+  --foreground: #0d2853;
+  --color-primary: #0d2853;
+  --color-primary-hover: #081c3c;
   --color-primary-foreground: #fbfaf7;
-  --color-primary-soft: #e8edf1;
-  --color-accent: #c9862a;
-  --color-accent-hover: #a66f1f;
-  --color-accent-soft: #f3e7d1;
+  --color-primary-soft: #e4e9f0;
+  --color-accent: #f8750d;
+  --color-accent-hover: #d9630a;
+  --color-accent-soft: #fde7d4;
+  --color-secondary: #0a78d2;
+  --color-secondary-soft: #e1eefb;
   --color-muted: #5c6b78;
   --color-border: #ddd8cc;
   --color-surface: #ffffff;
@@ -32,6 +34,8 @@
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
   --color-accent-soft: var(--color-accent-soft);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-soft: var(--color-secondary-soft);
   --color-muted: var(--color-muted);
   --color-border: var(--color-border);
   --color-surface: var(--color-surface);
@@ -56,6 +60,7 @@
     --color-muted: #8a97a3;
     --color-primary-soft: #16222f;
     --color-accent-soft: #2e2415;
+    --color-secondary-soft: #112235;
     --color-success-soft: #112a1e;
     --color-warning-soft: #2e2415;
     --color-danger-soft: #2c1714;
