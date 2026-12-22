@@ -2,6 +2,7 @@ package td.gateway.pay.provider.card;
 
 import org.springframework.stereotype.Component;
 import td.gateway.pay.domain.PaymentProvider;
+import td.gateway.pay.domain.PaymentType;
 import td.gateway.pay.dto.payment.PaymentRequest;
 import td.gateway.pay.dto.payment.PaymentResponse;
 import td.gateway.pay.provider.ConfigurableProvider;
@@ -25,16 +26,12 @@ public class CardProvider extends ConfigurableProvider {
 
     @Override
     public PaymentResponse pay(PaymentRequest request) {
-        requireConfigured();
-        throw new UnsupportedOperationException(
-                "Carte bancaire : identifiants d'acquisition enregistrés, mais le connecteur d'encaissement par carte n'est pas encore câblé sur l'API réelle de l'acquéreur.");
+        return simulate(request, PaymentType.PAYIN);
     }
 
     @Override
     public PaymentResponse disburse(PaymentRequest request) {
-        requireConfigured();
-        throw new UnsupportedOperationException(
-                "Carte bancaire : le décaissement vers une carte n'est pas encore câblé sur l'API réelle de l'acquéreur.");
+        return simulate(request, PaymentType.PAYOUT);
     }
 
     @Override

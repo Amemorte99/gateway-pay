@@ -31,7 +31,7 @@ public class ProviderCredentialService {
 
     static {
         DEFAULTS.put(PaymentProvider.AIRTEL_MONEY, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "Airtel Money"));
-        DEFAULTS.put(PaymentProvider.MOOV_MONEY, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "Moov Money"));
+        DEFAULTS.put(PaymentProvider.MOOV_MONEY, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "Moov Money (Flooz)"));
         DEFAULTS.put(PaymentProvider.ORANGE_MONEY, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "Orange Money"));
         DEFAULTS.put(PaymentProvider.WAVE, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "Wave"));
         DEFAULTS.put(PaymentProvider.CARD, new ProviderDefaults(ProviderCategory.CARD, "Carte bancaire (Visa / Mastercard)"));

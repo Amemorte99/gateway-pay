@@ -2,6 +2,7 @@ package td.gateway.pay.provider.airtel;
 
 import org.springframework.stereotype.Component;
 import td.gateway.pay.domain.PaymentProvider;
+import td.gateway.pay.domain.PaymentType;
 import td.gateway.pay.dto.payment.PaymentRequest;
 import td.gateway.pay.dto.payment.PaymentResponse;
 import td.gateway.pay.provider.ConfigurableProvider;
@@ -21,16 +22,12 @@ public class AirtelProvider extends ConfigurableProvider {
 
     @Override
     public PaymentResponse pay(PaymentRequest request) {
-        requireConfigured();
-        throw new UnsupportedOperationException(
-                "Airtel Money : le payin n'est pas encore implémenté, seul le contrôle d'éligibilité (/api/airtel/validate) existe actuellement.");
+        return simulate(request, PaymentType.PAYIN);
     }
 
     @Override
     public PaymentResponse disburse(PaymentRequest request) {
-        requireConfigured();
-        throw new UnsupportedOperationException(
-                "Airtel Money : l'exécution de la remise n'est pas encore implémentée, seul le contrôle d'éligibilité (/api/airtel/validate) existe actuellement.");
+        return simulate(request, PaymentType.PAYOUT);
     }
 
     @Override

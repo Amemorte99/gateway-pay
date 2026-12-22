@@ -10,8 +10,9 @@ import td.gateway.pay.repository.ProviderCredentialRepository;
 import td.gateway.pay.service.admin.ProviderCredentialService;
 
 /**
- * Seeds Airtel Money as already configured in dev so the existing payin
- * flow keeps working without a manual admin step. In any other profile,
+ * Seeds Airtel Money and Moov Money (Flooz) as already configured in dev so
+ * the payin/payout flow — including a cross-operator transfer between the
+ * two — keeps working without a manual admin step. In any other profile,
  * every provider starts unconfigured until an admin sets it up for real.
  */
 @Profile("dev")
@@ -24,17 +25,28 @@ public class DevDataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (repository.findByProvider(PaymentProvider.AIRTEL_MONEY).isPresent()) {
-            return;
+        if (repository.findByProvider(PaymentProvider.AIRTEL_MONEY).isEmpty()) {
+            providerCredentialService.upsert(PaymentProvider.AIRTEL_MONEY, ProviderCredentialUpsertRequest.builder()
+                    .displayName("Airtel Money")
+                    .baseUrl("https://openapi.airtel.africa")
+                    .clientId("dev-client-id")
+                    .clientSecret("dev-client-secret")
+                    .enabled(true)
+                    .payinEnabled(true)
+                    .payoutEnabled(true)
+                    .build());
         }
-        providerCredentialService.upsert(PaymentProvider.AIRTEL_MONEY, ProviderCredentialUpsertRequest.builder()
-                .displayName("Airtel Money")
-                .baseUrl("https://openapi.airtel.africa")
-                .clientId("dev-client-id")
-                .clientSecret("dev-client-secret")
-                .enabled(true)
-                .payinEnabled(true)
-                .payoutEnabled(true)
-                .build());
+
+        if (repository.findByProvider(PaymentProvider.MOOV_MONEY).isEmpty()) {
+            providerCredentialService.upsert(PaymentProvider.MOOV_MONEY, ProviderCredentialUpsertRequest.builder()
+                    .displayName("Moov Money (Flooz)")
+                    .baseUrl("https://api.moov-africa.td")
+                    .clientId("dev-client-id")
+                    .clientSecret("dev-client-secret")
+                    .enabled(true)
+                    .payinEnabled(true)
+                    .payoutEnabled(true)
+                    .build());
+        }
     }
 }
