@@ -10,6 +10,7 @@ import td.gateway.pay.dto.airtel.AirtelTokenRequest;
 import td.gateway.pay.dto.airtel.AirtelTokenResponse;
 import td.gateway.pay.exception.AirtelApiException;
 
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -22,6 +23,7 @@ public class AirtelAuthService {
     private long expiresAt = 0;
 
     public synchronized String getAccessToken() {
+        // Marge de sécurité de 30s
         if (cachedToken != null && System.currentTimeMillis() < expiresAt - 30_000) {
             return cachedToken;
         }
@@ -51,11 +53,11 @@ public class AirtelAuthService {
             expiresAt = System.currentTimeMillis()
                     + Long.parseLong(token.getExpiresIn()) * 1000L;
 
-            log.info("Token Airtel obtenu, expire dans {}s", token.getExpiresIn());
+            log.info("✅ Token Airtel obtenu, expire dans {}s", token.getExpiresIn());
             return cachedToken;
 
         } catch (Exception e) {
-            log.error("Échec obtention token Airtel", e);
+            log.error("❌ Échec obtention token Airtel", e);
             throw new AirtelApiException("Impossible d'obtenir le token Airtel: " + e.getMessage(), e);
         }
     }

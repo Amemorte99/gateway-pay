@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay;
+package td.gateway.pay;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
