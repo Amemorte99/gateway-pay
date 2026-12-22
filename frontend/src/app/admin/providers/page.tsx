@@ -88,15 +88,15 @@ export default function AdminProvidersPage() {
       )}
 
       {providers === null && !error && (
-        <div className="mt-8 flex flex-col gap-3">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-20 animate-pulse rounded-2xl border border-border bg-surface-raised/60" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="h-44 animate-pulse rounded-2xl border border-border bg-surface-raised/60" />
           ))}
         </div>
       )}
 
       {providers && providers.length > 0 && (
-        <div className="mt-8 flex flex-col gap-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {providers.map((p) => (
             <ProviderCard key={p.provider} summary={p} onSave={(request) => handleSave(p.provider, request)} />
           ))}
