@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.service;
+package td.gateway.pay.service;
 
 public class PaymentService {
 }

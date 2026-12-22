@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.repository;
+package td.gateway.pay.repository;
 
 public interface PaymentTransactionRepository {
 }

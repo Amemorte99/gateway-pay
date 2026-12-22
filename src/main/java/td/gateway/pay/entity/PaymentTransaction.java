@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.entity;
+package td.gateway.pay.entity;
 
 public class PaymentTransaction {
 }

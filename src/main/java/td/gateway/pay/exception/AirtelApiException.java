@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.exception;
+package td.gateway.pay.exception;
 
 public class AirtelApiException extends RuntimeException {
     public AirtelApiException(String message) { super(message); }

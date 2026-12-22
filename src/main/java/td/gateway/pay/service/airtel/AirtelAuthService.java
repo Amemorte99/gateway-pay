@@ -1,14 +1,14 @@
-package td.gateway.pay.gatewaypay.service.airtel;
+package td.gateway.pay.service.airtel;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-import td.gateway.pay.gatewaypay.config.AirtelConfig;
-import td.gateway.pay.gatewaypay.dto.airtel.AirtelTokenRequest;
-import td.gateway.pay.gatewaypay.dto.airtel.AirtelTokenResponse;
-import td.gateway.pay.gatewaypay.exception.AirtelApiException;
+import td.gateway.pay.config.AirtelConfig;
+import td.gateway.pay.dto.airtel.AirtelTokenRequest;
+import td.gateway.pay.dto.airtel.AirtelTokenResponse;
+import td.gateway.pay.exception.AirtelApiException;
 
 
 @Slf4j

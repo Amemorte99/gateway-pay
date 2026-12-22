@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.dto.airtel;
+package td.gateway.pay.dto.airtel;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

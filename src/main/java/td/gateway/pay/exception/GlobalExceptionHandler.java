@@ -1,4 +1,4 @@
-package td.gateway.pay.gatewaypay.exception;
+package td.gateway.pay.exception;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.*;
