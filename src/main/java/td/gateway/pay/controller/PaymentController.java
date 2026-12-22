@@ -7,6 +7,8 @@ import td.gateway.pay.domain.PaymentProvider;
 import td.gateway.pay.domain.PaymentStatus;
 import td.gateway.pay.dto.payment.PaymentRequest;
 import td.gateway.pay.dto.payment.PaymentResponse;
+import td.gateway.pay.dto.payment.TransferRequest;
+import td.gateway.pay.dto.payment.TransferResponse;
 import td.gateway.pay.service.payment.PaymentService;
 
 import java.util.List;
@@ -33,6 +35,11 @@ public class PaymentController {
     @PostMapping("/disbursements")
     public ResponseEntity<PaymentResponse> disburse(@RequestBody PaymentRequest request) {
         return ResponseEntity.ok(paymentService.disburse(request));
+    }
+
+    @PostMapping("/transfers")
+    public ResponseEntity<TransferResponse> transfer(@RequestBody TransferRequest request) {
+        return ResponseEntity.ok(paymentService.transfer(request));
     }
 
     @GetMapping("/{reference}/status")

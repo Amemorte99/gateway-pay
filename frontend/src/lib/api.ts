@@ -45,6 +45,23 @@ export interface PaymentMethod {
   displayName: string;
 }
 
+export interface TransferRequest {
+  reference: string;
+  sourceProvider: PaymentProvider;
+  sourceAccount: string;
+  destinationProvider: PaymentProvider;
+  destinationAccount: string;
+  amount: number;
+  currency: string;
+}
+
+export interface TransferResponse {
+  reference: string;
+  status: PaymentStatus;
+  collection: PaymentResponse;
+  payout: PaymentResponse | null;
+}
+
 export interface ProviderCredentialSummary {
   provider: PaymentProvider;
   category: ProviderCategory;
@@ -139,6 +156,15 @@ export async function listPaymentMethods(type: PaymentType): Promise<PaymentMeth
     cache: "no-store",
   });
   return parseResponse<PaymentMethod[]>(res);
+}
+
+export async function submitTransfer(request: TransferRequest): Promise<TransferResponse> {
+  const res = await fetch(`${getApiBase()}/api/payments/transfers`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+  });
+  return parseResponse<TransferResponse>(res);
 }
 
 export async function adminLogin(username: string, password: string): Promise<{ token: string; expiresAt: string }> {

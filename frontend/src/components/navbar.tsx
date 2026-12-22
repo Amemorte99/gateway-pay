@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/", label: "Accueil" },
   { href: "/transactions", label: "Transactions" },
   { href: "/payments/new", label: "Nouveau paiement" },
+  { href: "/payments/transfer", label: "Transfert" },
 ];
 
 export function Navbar() {

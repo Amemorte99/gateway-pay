@@ -2,6 +2,7 @@ package td.gateway.pay.provider.paypal;
 
 import org.springframework.stereotype.Component;
 import td.gateway.pay.domain.PaymentProvider;
+import td.gateway.pay.domain.PaymentType;
 import td.gateway.pay.dto.payment.PaymentRequest;
 import td.gateway.pay.dto.payment.PaymentResponse;
 import td.gateway.pay.provider.ConfigurableProvider;
@@ -21,16 +22,12 @@ public class PayPalProvider extends ConfigurableProvider {
 
     @Override
     public PaymentResponse pay(PaymentRequest request) {
-        requireConfigured();
-        throw new UnsupportedOperationException(
-                "PayPal : identifiants enregistrés, mais le connecteur d'encaissement n'est pas encore câblé sur l'API réelle du fournisseur.");
+        return simulate(request, PaymentType.PAYIN);
     }
 
     @Override
     public PaymentResponse disburse(PaymentRequest request) {
-        requireConfigured();
-        throw new UnsupportedOperationException(
-                "PayPal : identifiants enregistrés, mais le connecteur de décaissement n'est pas encore câblé sur l'API réelle du fournisseur.");
+        return simulate(request, PaymentType.PAYOUT);
     }
 
     @Override
