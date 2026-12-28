@@ -13,6 +13,7 @@ const PROVIDER_OPTIONS = [
   "CARD",
   "PAYPAL",
   "BANK_TRANSFER",
+  "PAWAPAY",
 ];
 
 function formatAmount(amount: number | null, currency: string | null) {

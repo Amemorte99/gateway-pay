@@ -5,7 +5,8 @@ export type PaymentProvider =
   | "WAVE"
   | "CARD"
   | "PAYPAL"
-  | "BANK_TRANSFER";
+  | "BANK_TRANSFER"
+  | "PAWAPAY";
 
 export type ProviderCategory = "MOBILE_MONEY" | "CARD" | "BANK_TRANSFER" | "WALLET";
 

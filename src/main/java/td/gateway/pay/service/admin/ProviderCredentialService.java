@@ -37,6 +37,7 @@ public class ProviderCredentialService {
         DEFAULTS.put(PaymentProvider.CARD, new ProviderDefaults(ProviderCategory.CARD, "Carte bancaire (Visa / Mastercard)"));
         DEFAULTS.put(PaymentProvider.PAYPAL, new ProviderDefaults(ProviderCategory.WALLET, "PayPal"));
         DEFAULTS.put(PaymentProvider.BANK_TRANSFER, new ProviderDefaults(ProviderCategory.BANK_TRANSFER, "Virement bancaire"));
+        DEFAULTS.put(PaymentProvider.PAWAPAY, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "PawaPay (sandbox réel, Cameroun/Gabon/Congo)"));
     }
 
     private final ProviderCredentialRepository repository;

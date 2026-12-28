@@ -7,5 +7,6 @@ public enum PaymentProvider {
     WAVE,
     CARD,
     PAYPAL,
-    BANK_TRANSFER
+    BANK_TRANSFER,
+    PAWAPAY
 }
