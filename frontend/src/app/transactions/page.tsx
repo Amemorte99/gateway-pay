@@ -14,6 +14,7 @@ const PROVIDER_OPTIONS = [
   "PAYPAL",
   "BANK_TRANSFER",
   "PAWAPAY",
+  "NITA_ACHAT_EN_LIGNE",
 ];
 
 function formatAmount(amount: number | null, currency: string | null) {

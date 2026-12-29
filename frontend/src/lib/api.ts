@@ -6,7 +6,8 @@ export type PaymentProvider =
   | "CARD"
   | "PAYPAL"
   | "BANK_TRANSFER"
-  | "PAWAPAY";
+  | "PAWAPAY"
+  | "NITA_ACHAT_EN_LIGNE";
 
 export type ProviderCategory = "MOBILE_MONEY" | "CARD" | "BANK_TRANSFER" | "WALLET";
 
@@ -72,6 +73,7 @@ export interface ProviderCredentialSummary {
   clientSecretConfigured: boolean;
   apiKeyConfigured: boolean;
   webhookSecretConfigured: boolean;
+  signingSecretConfigured: boolean;
   enabled: boolean;
   payinEnabled: boolean;
   payoutEnabled: boolean;
@@ -86,6 +88,7 @@ export interface ProviderCredentialUpsertRequest {
   clientSecret?: string;
   apiKey?: string;
   webhookSecret?: string;
+  signingSecret?: string;
   enabled: boolean;
   payinEnabled: boolean;
   payoutEnabled: boolean;

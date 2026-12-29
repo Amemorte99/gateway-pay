@@ -22,6 +22,7 @@ public class ProviderCredentialSummary {
     private boolean clientSecretConfigured;
     private boolean apiKeyConfigured;
     private boolean webhookSecretConfigured;
+    private boolean signingSecretConfigured;
     private boolean enabled;
     private boolean payinEnabled;
     private boolean payoutEnabled;

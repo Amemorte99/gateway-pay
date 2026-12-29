@@ -45,6 +45,9 @@ public class ProviderCredential {
     @Column(length = 1024)
     private String webhookSecretCipher;
 
+    @Column(length = 1024)
+    private String signingSecretCipher;
+
     @Column(nullable = false)
     private boolean enabled;
 

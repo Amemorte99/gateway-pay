@@ -19,4 +19,5 @@ public class DecryptedCredential {
     private String clientSecret;
     private String apiKey;
     private String webhookSecret;
+    private String signingSecret;
 }

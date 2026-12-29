@@ -88,6 +88,7 @@ function ProviderConfigModal({
   const [clientSecret, setClientSecret] = useState("");
   const [apiKey, setApiKey] = useState("");
   const [webhookSecret, setWebhookSecret] = useState("");
+  const [signingSecret, setSigningSecret] = useState("");
   const [enabled, setEnabled] = useState(summary.enabled);
   const [payinEnabled, setPayinEnabled] = useState(summary.payinEnabled);
   const [payoutEnabled, setPayoutEnabled] = useState(summary.payoutEnabled);
@@ -107,6 +108,7 @@ function ProviderConfigModal({
         clientSecret: clientSecret || undefined,
         apiKey: apiKey || undefined,
         webhookSecret: webhookSecret || undefined,
+        signingSecret: signingSecret || undefined,
         enabled,
         payinEnabled,
         payoutEnabled,
@@ -114,6 +116,7 @@ function ProviderConfigModal({
       setClientSecret("");
       setApiKey("");
       setWebhookSecret("");
+      setSigningSecret("");
       setSaved(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Échec de l'enregistrement.");
@@ -185,6 +188,18 @@ function ProviderConfigModal({
               value={webhookSecret}
               onChange={(e) => setWebhookSecret(e.target.value)}
               placeholder={summary.webhookSecretConfigured ? "Laisser vide pour conserver" : "••••••••"}
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs text-foreground outline-none focus:border-accent"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-muted">
+              Secret de signature (HMAC) {summary.signingSecretConfigured && <span className="text-success">(enregistré)</span>}
+            </label>
+            <input
+              type="password"
+              value={signingSecret}
+              onChange={(e) => setSigningSecret(e.target.value)}
+              placeholder={summary.signingSecretConfigured ? "Laisser vide pour conserver" : "••••••••"}
               className="w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs text-foreground outline-none focus:border-accent"
             />
           </div>

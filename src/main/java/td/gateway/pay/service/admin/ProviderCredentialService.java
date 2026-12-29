@@ -38,6 +38,7 @@ public class ProviderCredentialService {
         DEFAULTS.put(PaymentProvider.PAYPAL, new ProviderDefaults(ProviderCategory.WALLET, "PayPal"));
         DEFAULTS.put(PaymentProvider.BANK_TRANSFER, new ProviderDefaults(ProviderCategory.BANK_TRANSFER, "Virement bancaire"));
         DEFAULTS.put(PaymentProvider.PAWAPAY, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "PawaPay (sandbox réel, Cameroun/Gabon/Congo)"));
+        DEFAULTS.put(PaymentProvider.NITA_ACHAT_EN_LIGNE, new ProviderDefaults(ProviderCategory.MOBILE_MONEY, "NITA — Achat en ligne (sandbox réel)"));
     }
 
     private final ProviderCredentialRepository repository;
@@ -79,6 +80,9 @@ public class ProviderCredentialService {
         if (request.getWebhookSecret() != null && !request.getWebhookSecret().isBlank()) {
             credential.setWebhookSecretCipher(cipher.encrypt(request.getWebhookSecret()));
         }
+        if (request.getSigningSecret() != null && !request.getSigningSecret().isBlank()) {
+            credential.setSigningSecretCipher(cipher.encrypt(request.getSigningSecret()));
+        }
 
         return toSummary(repository.save(credential));
     }
@@ -105,6 +109,7 @@ public class ProviderCredentialService {
                 .clientSecret(cipher.decrypt(credential.getClientSecretCipher()))
                 .apiKey(cipher.decrypt(credential.getApiKeyCipher()))
                 .webhookSecret(cipher.decrypt(credential.getWebhookSecretCipher()))
+                .signingSecret(cipher.decrypt(credential.getSigningSecretCipher()))
                 .build();
     }
 
@@ -136,6 +141,7 @@ public class ProviderCredentialService {
                 .clientSecretConfigured(false)
                 .apiKeyConfigured(false)
                 .webhookSecretConfigured(false)
+                .signingSecretConfigured(false)
                 .build();
     }
 
@@ -149,6 +155,7 @@ public class ProviderCredentialService {
                 .clientSecretConfigured(credential.getClientSecretCipher() != null)
                 .apiKeyConfigured(credential.getApiKeyCipher() != null)
                 .webhookSecretConfigured(credential.getWebhookSecretCipher() != null)
+                .signingSecretConfigured(credential.getSigningSecretCipher() != null)
                 .enabled(credential.isEnabled())
                 .payinEnabled(credential.isPayinEnabled())
                 .payoutEnabled(credential.isPayoutEnabled())

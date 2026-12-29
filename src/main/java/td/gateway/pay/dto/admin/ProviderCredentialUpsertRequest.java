@@ -23,6 +23,7 @@ public class ProviderCredentialUpsertRequest {
     private String clientSecret;
     private String apiKey;
     private String webhookSecret;
+    private String signingSecret;
     private boolean enabled;
     private boolean payinEnabled;
     private boolean payoutEnabled;

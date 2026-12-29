@@ -8,5 +8,6 @@ public enum PaymentProvider {
     CARD,
     PAYPAL,
     BANK_TRANSFER,
-    PAWAPAY
+    PAWAPAY,
+    NITA_ACHAT_EN_LIGNE
 }
