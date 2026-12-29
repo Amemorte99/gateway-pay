@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import type { ProviderCredentialSummary, ProviderCredentialUpsertRequest } from "@/lib/api";
+import type { PaymentProvider, ProviderCredentialSummary, ProviderCredentialUpsertRequest } from "@/lib/api";
 import { PaymentMethodIcon } from "@/components/payment-method-icon";
 import { ToggleSwitch } from "@/components/toggle-switch";
 import { Modal } from "@/components/modal";
+
+const REAL_CONNECTOR_PROVIDERS = new Set<PaymentProvider>(["PAWAPAY", "NITA_ACHAT_EN_LIGNE"]);
 
 const CATEGORY_LABEL: Record<string, string> = {
   MOBILE_MONEY: "Mobile money",
@@ -213,9 +215,10 @@ function ProviderConfigModal({
         </div>
 
         <p className="mt-4 text-xs leading-5 text-muted">
-          Les secrets sont chiffrés (AES-256-GCM) avant stockage et ne sont jamais réaffichés en clair.
-          L&apos;appel réel vers l&apos;API de ce fournisseur reste à câbler tant que ce connecteur n&apos;a pas
-          été développé contre sa documentation.
+          Les secrets sont chiffrés (AES-256-GCM) avant stockage et ne sont jamais réaffichés en clair.{" "}
+          {REAL_CONNECTOR_PROVIDERS.has(summary.provider)
+            ? "Ce connecteur appelle réellement l'API sandbox de ce fournisseur."
+            : "L'appel réel vers l'API de ce fournisseur reste à câbler tant que ce connecteur n'a pas été développé contre sa documentation."}
         </p>
 
         {error && (
